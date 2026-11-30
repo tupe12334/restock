@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tupe12334/linecheck/main/schema/linecheck.schema.json
+#
+# Per-file line limits (linecheck --default preset: warn 200 / error 400).
+# First matching rule wins.
+
+rules:
+  # Existing files already over the error threshold: warn-only for now so CI
+  # stays green. Split them, then delete these entries to enforce the limit.
+  - pattern: "restock-card.js"
+    warn: 200
+    warn_message: "Legacy oversized file — split it, then remove this exemption"
+  - pattern: "test/logic.test.mjs"
+    warn: 200
+    warn_message: "Legacy oversized file — split it, then remove this exemption"
+  - pattern: "tools/fetch_prices.py"
+    warn: 200
+    warn_message: "Legacy oversized file — split it, then remove this exemption"
+
+  - pattern: "**/*.{js,mjs}"
+    warn: 200
+    warn_message: "Getting long — consider splitting into modules"
+    error: 400
+    error_message: "Too large to review easily; split this file"
+  - pattern: "**/*.py"
+    warn: 200
+    warn_message: "Getting long — consider splitting into modules"
+    error: 400
+    error_message: "Too large to review easily; split this file"
+
+exclude:
+  - "node_modules/**"
+  - "**/*.json"
+  - "**/*.md"
+  - "**/*.html"
+  - "**/*.ics"
+  - "tools/fixtures/**"
