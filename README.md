@@ -140,6 +140,10 @@ This runs the card and planner tests, the Home Assistant fetcher tests, and the 
 - [Home Assistant card](docs/home-assistant.md)
 - [Changelog](CHANGELOG.md)
 
+## Related projects
+
+- [moadim](https://moadim.io/): loop engineering. Build, schedule and run agent loops, for example to run the agent prompts on a schedule.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
